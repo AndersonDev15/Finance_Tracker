@@ -32,7 +32,7 @@ gastos, presupuestos y transferencias entre cuentas.
 ### Transferencias entre Cuentas
 - **Transferencias seguras** entre cuentas del mismo usuario
 - **Validación de fondos** y propiedad
-- **Historial completo** de movimientos
+
 
 ## Arquitectura
 ### Diagrama del sistema.
@@ -95,50 +95,7 @@ finance-tracker/
 | POST   | /api/budgets       | Crear presupuesto          |
 | GET    | /api/summary       | Resumen financiero         |
 
-### Ejemplos de Uso
 
-**1.  Registro de Usuario**
-```bash
-curl -X POST http://localhost:8080/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "usuario@ejemplo.com",
-    "password": "password123",
-    "firstName": "Juan",
-    "lastName": "Pérez"
-  }'
-```
-
-**2.  Login**
-```bash
-curl -X POST http://localhost:8080/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "usuario@ejemplo.com",
-    "password": "password123"
-  }'
-```
-
-**3. Crear Transacción (Autenticado)**
-```bash
-curl -X POST http://localhost:8080/api/transactions \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer {token}" \
-  -d '{
-    "amount": 150000.00,
-    "description": "Compra supermercado",
-    "date": "2025-01-15",
-    "type": "EXPENSE",
-    "categoryId": 1,
-    "accountId": 1
-  }'
-```
-
-**4. Obtener Resumen Financiero**
-```bash
-curl -X GET "http://localhost:8080/api/summary?month=1&year=2025" \
-  -H "Authorization: Bearer {token}"
-```
 
 ## Caracteristicas Tecnicas
 
