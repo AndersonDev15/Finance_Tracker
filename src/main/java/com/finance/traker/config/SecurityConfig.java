@@ -64,7 +64,7 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // Convierte claims -> roles (opcional, puedes dejarlo si luego agregas roles)
+    // Convierte claims -> roles
     private JwtAuthenticationConverter jwtAuthenticationConverter(){
         JwtGrantedAuthoritiesConverter grantedAuthoritiesConverter = new JwtGrantedAuthoritiesConverter();
         grantedAuthoritiesConverter.setAuthorityPrefix("ROLE_");
